@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Infrastructure\Navigation;
+namespace Foresi\Contacts\Integration\Ui\Navigation;
 
 use Foresi\Shared\Application\ActorRole;
 use Foresi\Ui\Contract\Navigation\CoreNavigationAreas;

@@ -6,10 +6,11 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Integration\Activities;
+namespace Foresi\Contacts\Integration\Activities\Ui;
 
 use Foresi\Activities\Contract\RecordActivities;
 use Foresi\Contacts\Contract\ContactTabs;
+use Foresi\Contacts\Integration\Activities\ContactActivityTarget;
 use Foresi\Ui\Contract\Slot\SlotItem;
 use Foresi\Ui\Contract\Slot\SlotProvider;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;

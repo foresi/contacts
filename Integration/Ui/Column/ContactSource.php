@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Infrastructure\Column;
+namespace Foresi\Contacts\Integration\Ui\Column;
 
 use Foresi\Contacts\Application\ContactTags;
 use Foresi\Contacts\Contract\ContactColumns;

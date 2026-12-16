@@ -16,7 +16,7 @@
 
 {% block dialog_body %}
     <form method="post" id="contact-quick-form" action="{{ action }}" class="grid gap-4" novalidate data-controller="party-lookup" data-party-lookup-url-value="{{ path('app_contact_lookup') }}" data-party-lookup-existing-value="{{ 'party.lookup.existing'|trans }}" data-party-lookup-empty-value="{{ 'party.lookup.empty'|trans }}" data-party-lookup-limited-value="{{ 'party.lookup.limited'|trans }}">
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Contacts\\Infrastructure\\Controller\\PartyFormController::FORM_TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Contacts\\Integration\\Ui\\Controller\\PartyFormController::FORM_TOKEN')) }}">
         <input type="hidden" name="_submission" value="{{ token }}">
         <input type="hidden" name="kind" value="{{ values.kind }}">
         {% if not forContacts|default(false) %}<input type="hidden" name="roles[]" value="customer">{% endif %}

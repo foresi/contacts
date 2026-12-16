@@ -6,8 +6,11 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Infrastructure\Column;
+namespace Foresi\Contacts\Integration\Ui\Column;
 
+use Foresi\Contacts\Infrastructure\Column\ContactPersonRow;
+use Foresi\Contacts\Infrastructure\Column\PartyAddressRow;
+use Foresi\Contacts\Infrastructure\Column\PartyBankAccountRow;
 use Foresi\Party\Application\View\ContactPartLists;
 use Foresi\Shared\Domain\View\AttributeType;
 use Foresi\Ui\Contract\Attribute;

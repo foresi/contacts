@@ -10,7 +10,7 @@
 
 {% set crumbs = [{label: 'contacts.title'|trans, href: path('app_contacts')}, {label: party.displayName}] %}
 {% set formatTime = 'format.datetime'|trans %}
-{% set token = csrf_token(constant('Foresi\\Contacts\\Infrastructure\\Controller\\PartyController::ACTION_TOKEN')) %}
+{% set token = csrf_token(constant('Foresi\\Contacts\\Integration\\Ui\\Controller\\PartyController::ACTION_TOKEN')) %}
 
 {% block title %}{{ party.displayName }}{% endblock %}
 
@@ -37,7 +37,7 @@
 
 {% block content %}
     <div class="grid grid-cols-1 gap-4">
-        {% for id in app.flashes(constant('Foresi\\Contacts\\Infrastructure\\Controller\\PartyFormController::CREATED_FLASH')) %}<div hidden data-controller="contact-created" data-contact-created-id-value="{{ id }}"></div>{% endfor %}
+        {% for id in app.flashes(constant('Foresi\\Contacts\\Integration\\Ui\\Controller\\PartyFormController::CREATED_FLASH')) %}<div hidden data-controller="contact-created" data-contact-created-id-value="{{ id }}"></div>{% endfor %}
         {% for message in app.flashes('success') %}
             <twig:Ui:Alert tone="success">{{ message }}</twig:Ui:Alert>
         {% endfor %}

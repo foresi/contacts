@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Infrastructure\Column;
+namespace Foresi\Contacts\Integration\Ui\Column;
 
 use Foresi\Party\Contract\Contacts;
 use Foresi\Party\Domain\ContactLink;

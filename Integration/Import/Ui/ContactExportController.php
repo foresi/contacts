@@ -6,10 +6,11 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Integration\Import;
+namespace Foresi\Contacts\Integration\Import\Ui;
 
-use Foresi\Contacts\Infrastructure\Controller\PartyController;
 use Foresi\Contacts\Infrastructure\View\ContactViews;
+use Foresi\Contacts\Integration\Import\PartyImportTarget;
+use Foresi\Contacts\Integration\Ui\Controller\PartyController;
 use Foresi\Import\Contract\RecordExport;
 use Foresi\Import\Contract\SourceFormat;
 use Foresi\Party\Application\ContactImports;

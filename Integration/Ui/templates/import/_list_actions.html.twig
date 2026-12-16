@@ -2,7 +2,7 @@
 {# The export and import of the address book, in the overflow menu of its header (ContactListActions::HEADER). #}
 {% if not firstRun %}
     <form method="post" action="{{ path('app_contacts_export') }}" data-turbo="false" role="none">
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Contacts\\Infrastructure\\Controller\\PartyController::ACTION_TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Contacts\\Integration\\Ui\\Controller\\PartyController::ACTION_TOKEN')) }}">
         <input type="hidden" name="scope" value="view">
         <input type="hidden" name="view" value="{{ query.view }}">
         <input type="hidden" name="q" value="{{ query.q }}">

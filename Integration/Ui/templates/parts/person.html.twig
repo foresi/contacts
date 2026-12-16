@@ -9,7 +9,7 @@
 {% set crumbs = [{label: 'contacts.title'|trans, href: path('app_contacts')}, {label: party.displayName, href: cancel}, {label: 'contacts.contacts.add'|trans}] %}
 {% set form_invalid = errors is not empty %}
 {% set dialog_size = 'sm' %}
-{% set existing = mode == constant('Foresi\\Contacts\\Infrastructure\\Controller\\ContactPartsController::MODE_EXISTING') %}
+{% set existing = mode == constant('Foresi\\Contacts\\Integration\\Ui\\Controller\\ContactPartsController::MODE_EXISTING') %}
 
 {% block title %}{{ 'contacts.contacts.add'|trans }}{% endblock %}
 
@@ -18,7 +18,7 @@
         <twig:Ui:Tabs :items="modes" :label="'contacts.contacts.mode.label'|trans" data-in-place data-person-modes />
 
         <form method="post" id="contact-person-form" action="{{ action }}" class="grid gap-4" novalidate>
-            <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Contacts\\Infrastructure\\Controller\\ContactPartsController::FORM_TOKEN')) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Contacts\\Integration\\Ui\\Controller\\ContactPartsController::FORM_TOKEN')) }}">
             <input type="hidden" name="mode" value="{{ mode }}">
 
             {% if errors.form is defined %}

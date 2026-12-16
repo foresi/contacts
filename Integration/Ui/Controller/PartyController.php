@@ -6,19 +6,19 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Infrastructure\Controller;
+namespace Foresi\Contacts\Integration\Ui\Controller;
 
 use Foresi\Audit\Application\AuditActor;
 use Foresi\Contacts\Application\ArchiveParty;
 use Foresi\Contacts\Application\ContactTags;
 use Foresi\Contacts\Contract\ContactTabs;
 use Foresi\Contacts\Infrastructure\Column\ContactPersonRow;
-use Foresi\Contacts\Infrastructure\Column\ContactSource;
 use Foresi\Contacts\Infrastructure\Column\PartyAddressRow;
 use Foresi\Contacts\Infrastructure\Column\PartyBankAccountRow;
 use Foresi\Contacts\Infrastructure\Http\WebsiteLink;
 use Foresi\Contacts\Infrastructure\View\AddressBookLists;
 use Foresi\Contacts\Infrastructure\View\ContactViews;
+use Foresi\Contacts\Integration\Ui\Column\ContactSource;
 use Foresi\Party\Application\ContactImports;
 use Foresi\Party\Application\ImportedBy;
 use Foresi\Party\Application\PartyDetails;
@@ -45,7 +45,6 @@ use Foresi\Shared\Application\View\Condition;
 use Foresi\Shared\Application\View\FilterRows;
 use Foresi\Shared\Application\View\ListDefinition;
 use Foresi\Shared\Application\View\ListSlot;
-use Foresi\Shared\Application\View\ListTables;
 use Foresi\Shared\Application\View\ListView;
 use Foresi\Shared\Application\View\ListViews;
 use Foresi\Shared\Application\View\ViewFilter;
@@ -53,13 +52,14 @@ use Foresi\Shared\Application\View\ViewState;
 use Foresi\Shared\Application\View\WorkingFilter;
 use Foresi\Shared\Domain\Id;
 use Foresi\Shared\Infrastructure\View\FilterSheet;
-use Foresi\Ui\Column\ListColumnRegistry;
-use Foresi\Ui\Column\RememberedDisplay;
+use Foresi\Ui\Contract\ListColumns;
+use Foresi\Ui\Contract\ListTables;
 use Foresi\Ui\Contract\Opens;
+use Foresi\Ui\Contract\RememberedDisplays;
+use Foresi\Ui\Contract\Slot\SlotItems;
+use Foresi\Ui\Contract\ViewBars;
 use Foresi\Ui\Contract\WorkingDisplay;
 use Foresi\Ui\Contract\WorkingState;
-use Foresi\Ui\Slot\SlotRegistry;
-use Foresi\Ui\View\ViewBar;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -104,16 +104,15 @@ final class PartyController extends AbstractController
         #[Autowire(service: 'limiter.party_refresh_checks')]
         private readonly RateLimiterFactory $refreshLimiter,
         private readonly ContactSource $contactSource,
-        private readonly ListColumnRegistry $listColumns,
-        private readonly RememberedDisplay $rememberedDisplay,
+        private readonly ListColumns $listColumns,
+        private readonly RememberedDisplays $rememberedDisplay,
         private readonly ContactViews $contactViews,
-        private readonly ViewBar $viewBar,
+        private readonly ViewBars $viewBar,
         private readonly FilterSheet $filterSheet,
         private readonly ContactLists $contactLists,
-        private readonly SlotRegistry $slots,
+        private readonly SlotItems $slots,
         private readonly FieldProperties $fieldProperties,
         private readonly ContactPartLists $partLists,
-        /** @var ListTables<WorkingState> */
         private readonly ListTables $listTable,
         private readonly ?ContactTags $tags = null,
     ) {

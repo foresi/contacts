@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Integration\Import;
+namespace Foresi\Contacts\Integration\Import\Ui;
 
 use Foresi\Contacts\Contract\ContactListActions;
 use Foresi\Ui\Contract\Slot\SlotItem;

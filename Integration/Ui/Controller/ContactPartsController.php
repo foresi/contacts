@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Infrastructure\Controller;
+namespace Foresi\Contacts\Integration\Ui\Controller;
 
 use Foresi\Contacts\Application\ContactPartRefused;
 use Foresi\Contacts\Application\LinkContactPerson;

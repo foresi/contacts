@@ -6,9 +6,10 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Contacts\Integration\DocumentTemplates;
+namespace Foresi\Contacts\Integration\DocumentTemplates\Ui;
 
 use Foresi\Contacts\Contract\ContactTabs;
+use Foresi\Contacts\Integration\DocumentTemplates\ContactLinkTarget;
 use Foresi\DocumentTemplates\Contract\RecordDocuments;
 use Foresi\Ui\Contract\Slot\SlotItem;
 use Foresi\Ui\Contract\Slot\SlotProvider;
